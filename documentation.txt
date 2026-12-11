@@ -1,0 +1,13 @@
+file name is .cmm
+
+This is a C based lang
+
+variables are initialised with: let <type> <name> = <value>
+
+functions are declared with: def <type> <name>(){}
+
+printing to the terminal is: print(). The standard header this uses is "print.h" (https://github.com/exebook/generic-print)
+
+input header is using a custom input header called input.h
+
+memory is managed with malloc and free
