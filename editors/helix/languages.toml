@@ -1,0 +1,9 @@
+[[language]]
+name = "awesome"
+scope = "source.awesome"
+injection-regex = "awesome"
+file-types = ["awe"]
+roots = [".clangd", "README.md"]
+grammar = "cpp"
+language-servers = ["clangd"]
+indent = { tab-width = 4, unit = "    " }
