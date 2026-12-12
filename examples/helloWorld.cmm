@@ -1,7 +1,0 @@
-#include "print.h"
-
-def int main() {
-  let const char *str = "Hello, World!";
-  print(str);
-  return 0;
-}

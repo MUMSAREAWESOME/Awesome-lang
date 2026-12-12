@@ -1,0 +1,45 @@
+if
+else
+while
+for
+return
+void
+int
+float
+bool
+true
+false
+const
+null
+class
+string
+char
+fn -> declare a function (static so fn type name(){})
++
+-
+=
+/
+* -> only multiplication not ptrs
++=
+*=
+!=
+/=
+<
+>
+<=
+>=
+||
+!
+%
+.
+==
+& -> references
+&&
+-> ptr controlls
+,
+:
+// -> comment no multi lines
+; -> to end line
+()
+{}
+[]
