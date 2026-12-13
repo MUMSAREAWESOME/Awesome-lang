@@ -85,3 +85,9 @@ AWESOME is built around freedom. You get the full power of C++ with a syntax you
 The one real restriction is that the reserved words (`let`, `fn`, `send`, `be`, `use`, `grab`, `float`) can't be used as variable or function names. Everything else is yours to name.
 
 AWESOME is still in progress, so expect the syntax and headers to grow over time.
+
+## Editor support
+
+Editor support for `.awe` files is available for VS Code, VSCodium, and Helix,
+with clangd diagnostics and completions. See [the editor setup guide](editors/README.md)
+for installation instructions.

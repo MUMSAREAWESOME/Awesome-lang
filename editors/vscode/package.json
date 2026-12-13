@@ -1,0 +1,69 @@
+{
+  "name": "awesome-lang",
+  "displayName": "AWESOME Language Support",
+  "description": "Syntax highlighting and IntelliSense for AWESOME source files.",
+  "version": "0.1.0",
+  "publisher": "mumsareawesome",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MUMSAREAWESOME/Awesome-lang.git",
+    "directory": "editors/vscode"
+  },
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.2"
+  },
+  "activationEvents": [
+    "onLanguage:awesome"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "AWESOME",
+      "properties": {
+        "awesome.clangd.path": {
+          "type": "string",
+          "default": "clangd",
+          "description": "Path to the clangd executable."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "awesome",
+        "aliases": [
+          "AWESOME",
+          "Awesome"
+        ],
+        "extensions": [
+          ".awe"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "awesome",
+        "scopeName": "source.awesome",
+        "path": "./syntaxes/awesome.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "awesome",
+        "path": "./snippets/awesome.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+If:
+  PathMatch: .*\.awe
+CompileFlags:
+  Add:
+    - -x
+    - c++
+    - -std=c++23
+    - -include
+    - editors/clangd/awesome-compat.hpp
