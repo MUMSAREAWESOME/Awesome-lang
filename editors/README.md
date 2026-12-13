@@ -1,38 +1,128 @@
 # Editor support
 
+AWESOME files use the `.awe` extension. Editor support has three parts:
+
+- **Highlighting and snippets.** Provided by the VS Code / VSCodium extension
+  in `vscode/`, and by the Helix language definition in `helix/`.
+- **Completions and diagnostics.** Provided by clangd, using the compatibility
+  header in `clangd/awesome-compat.hpp`. The header maps AWESOME keywords to C++
+  so clangd can parse `.awe` files. It mirrors the replacements in
+  `scripts/cleaner.py`.
+- **Installer.** `install.sh` installs the pieces above for the editors it finds.
+
+Install clangd separately (for example with `brew install llvm`, your package
+manager, or the LLVM download page). The installer configures clangd but doesn't
+install it. Editor features that need clangd won't work without it.
+
 ## Install
 
-Run `sh editors/install.sh` from the repository root. It detects available
-VS Code, VSCodium, and Helix setups, installs the editor support, and adds the
-clangd compatibility config to your user configuration. Use `--vscode`,
-`--codium`, `--helix`, or `--clangd` to select integrations explicitly, or
-`--all` to require all editor CLIs. The script is safe to rerun. Install clangd
-separately; the script configures it but does not manage system packages.
+From the repository root:
+
+```
+sh editors/install.sh
+```
+
+With no options, the installer:
+
+- installs the extension into `code` (VS Code) and `codium` (VSCodium) if those
+  commands are on your `PATH`,
+- adds the Helix language and highlighting if `hx` is on your `PATH` or
+  `~/.config/helix` exists,
+- always configures clangd for `.awe` files.
+
+Choose editors explicitly with:
+
+| Option | Installs |
+| --- | --- |
+| `--vscode` | the extension into VS Code (needs `code`) |
+| `--codium` | the extension into VSCodium (needs `codium`) |
+| `--helix` | the Helix language and highlighting |
+| `--clangd` | the clangd configuration (on by default) |
+| `--all` | all of the above; requires `code`, `codium`, and `npm` |
+
+The installer is safe to run again. It replaces its own settings instead of
+adding them twice. Restart your editor after installing.
+
+The extension install needs Node.js and npm. It runs `npm ci` in `vscode/` to
+package the extension, then installs the packaged `.vsix`.
 
 ## VS Code and VSCodium
 
-The extension in `editors/vscode` provides `.awe` syntax highlighting, keyword
-and in-file symbol completions, matching brackets, and snippets. Open that
-directory as an Extension Development Host with **F5**, or package it with
-`npm install && npx @vscode/vsce package`. Install the generated VSIX in VS Code
-or VSCodium. For clangd-based diagnostics and semantic completion, install
-clangd and make sure its `clangd` executable is on `PATH`; the extension starts
-it for `.awe` files. Set `awesome.clangd.path` if clangd is installed elsewhere.
+The extension gives you:
+
+- highlighting for keywords, types, strings, comments, and the
+  `grab`/`print`/`readIn` forms,
+- snippets (type `fn`, `let`, `letc`, `main`, `print`, `readin`, `grab`, `if`, or `for`),
+- completions for keywords, the AWESOME builtins, and names declared in the file,
+- clangd diagnostics and completions, if clangd is installed.
+
+If clangd can't start, the extension shows a warning and keeps the highlighting
+and snippets working. To use a clangd that isn't on your `PATH`, set:
+
+```json
+"awesome.clangd.path": "/full/path/to/clangd"
+```
+
+To install the extension by hand:
+
+```
+cd editors/vscode
+npm ci
+npx vsce package
+code --install-extension awesome-lang-0.2.0.vsix
+```
 
 ## Helix
 
-Append `editors/helix/languages.toml` to your Helix `languages.toml`, and copy
-`editors/helix/queries/awesome/highlights.scm` to
-`runtime/queries/awesome/highlights.scm` in a Helix runtime directory. The
-language reuses Helix's C++ grammar for `.awe` parsing and configures clangd as
-its language server.
+The installer does the following:
+
+- appends the `awesome` language to `~/.config/helix/languages.toml`, between
+  `# BEGIN AWESOME` and `# END AWESOME` markers,
+- copies `helix/queries/awesome/highlights.scm` to
+  `~/.config/helix/runtime/queries/awesome/`.
+
+Set `HELIX_RUNTIME` before running the installer if your runtime directory is
+somewhere else.
+
+Helix uses its built-in C++ grammar, so the highlighting is approximate. The
+grammar doesn't know AWESOME's keywords, so `highlights.scm` matches them by
+text. Lines that the C++ grammar can't parse may not highlight fully.
 
 ## clangd
 
-The repository `.clangd` file maps `.awe` files to C++ and loads
-`editors/clangd/awesome-compat.hpp`. The compatibility definitions let clangd
-understand `let`, `fn`/`def`, `be`, `send`, and `use` declarations without
-rewriting source files. This provides parsing, diagnostics, symbol completion,
-and navigation for source that is also valid after the repository's C++
-translation. `grab` include lines and syntax not covered by the compatibility
-definitions still depend on the transpiler.
+The installer writes `config.yaml` in clangd's user config directory:
+
+- `~/Library/Preferences/clangd/` on macOS,
+- `$XDG_CONFIG_HOME/clangd/` (usually `~/.config/clangd/`) elsewhere.
+
+It also copies `awesome-compat.hpp` into the same directory and points clangd at
+it for every `.awe` file.
+
+This repository also has a `.clangd` file at the root. It applies to `.awe` files
+opened from inside the repository, and it refers to the header by a relative
+path.
+
+What clangd can check:
+
+- Keywords, declarations, functions, and `print <<` / `readIn >>` statements.
+- Types and names declared in the file.
+
+What clangd can't check:
+
+- `grab` lines. The transpiler turns `grab <header>` into `#include <header>`,
+  but clangd sees `grab` as an unknown word and reports an error on that line.
+  The transpiled output is correct, so you can ignore those errors. The error can also make a name from a later `use std;` look unknown in the editor (for example `string` shows as unknown). The transpiled output is still correct.
+- The reserved-word rules in `scripts/cleaner.py`. clangd only checks that the
+  code compiles after the replacements.
+- Anything else the transpiler rejects. Run `python3 scripts/cleaner.py` to
+  check the file.
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `install.sh` | The installer. |
+| `clangd/awesome-compat.hpp` | Keyword mappings for clangd. |
+| `vscode/` | The VS Code / VSCodium extension: grammar, snippets, and the completion provider. |
+| `helix/languages.toml` | The Helix language definition. |
+| `helix/queries/awesome/highlights.scm` | Helix highlighting. |

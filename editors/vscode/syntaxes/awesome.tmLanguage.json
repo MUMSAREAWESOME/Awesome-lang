@@ -5,7 +5,9 @@
   "patterns": [
     { "include": "#comments" },
     { "include": "#strings" },
+    { "include": "#grab" },
     { "include": "#keywords" },
+    { "include": "#builtins" },
     { "include": "#types" },
     { "include": "#constants" },
     { "include": "#numbers" },
@@ -20,6 +22,11 @@
           "name": "comment.line.double-slash.awesome",
           "begin": "//",
           "end": "$"
+        },
+        {
+          "name": "comment.block.awesome",
+          "begin": "/\\*",
+          "end": "\\*/"
         }
       ]
     },
@@ -49,6 +56,18 @@
         }
       ]
     },
+    "grab": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.awesome",
+          "match": "^\\s*(grab)\\s*(<[^>]*>|\"[^\"]*\")",
+          "captures": {
+            "1": { "name": "keyword.control.directive.awesome" },
+            "2": { "name": "string.quoted.other.include.awesome" }
+          }
+        }
+      ]
+    },
     "keywords": {
       "patterns": [
         {
@@ -57,11 +76,27 @@
         },
         {
           "name": "keyword.declaration.awesome",
-          "match": "\\b(let|fn|def|be|grab|use)\\b"
+          "match": "\\b(let|fn|be|use)\\b"
         },
         {
           "name": "storage.modifier.awesome",
           "match": "\\b(const|class)\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.awesome",
+          "match": "\\b(print|readIn)\\b"
+        },
+        {
+          "name": "support.class.awesome",
+          "match": "\\b(unique|shared)\\b"
+        },
+        {
+          "name": "support.function.awesome",
+          "match": "\\b(mkunique|mkshared)\\b"
         }
       ]
     },
@@ -101,7 +136,7 @@
       "patterns": [
         {
           "name": "keyword.operator.awesome",
-          "match": "\\+\\+|--|\\+=|-=|\\*=|/=|==|!=|<=|>=|&&|\\|\\||->|[+*/%=<>!&-]"
+          "match": "\\+\\+|--|\\+=|-=|\\*=|/=|==|!=|<=|>=|&&|\\|\\||->|<<|>>|[+*/%=<>!&-]"
         }
       ]
     },
@@ -109,7 +144,7 @@
       "patterns": [
         {
           "name": "punctuation.separator.awesome",
-          "match": "[,;.]"
+          "match": "[,;.:]"
         },
         {
           "name": "punctuation.section.awesome",

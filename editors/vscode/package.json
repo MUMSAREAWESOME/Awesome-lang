@@ -2,7 +2,7 @@
   "name": "awesome-lang",
   "displayName": "AWESOME Language Support",
   "description": "Syntax highlighting and IntelliSense for AWESOME source files.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "mumsareawesome",
   "repository": {
     "type": "git",

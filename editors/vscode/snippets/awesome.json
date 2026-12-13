@@ -13,6 +13,11 @@
     "body": "let ${1:int} ${2:name} be ${3:value};",
     "description": "Declare and initialize a variable"
   },
+  "Constant": {
+    "prefix": "letc",
+    "body": "let const ${1:int} ${2:name} be ${3:value};",
+    "description": "Declare a constant"
+  },
   "Main function": {
     "prefix": "main",
     "body": [
@@ -22,6 +27,21 @@
       "}"
     ],
     "description": "Create the program entry point"
+  },
+  "Print": {
+    "prefix": "print",
+    "body": "print << ${1:value} << '\\n';",
+    "description": "Print a value (std::cout)"
+  },
+  "Read input": {
+    "prefix": "readin",
+    "body": "readIn >> ${1:name};",
+    "description": "Read a value from input (std::cin)"
+  },
+  "Include header": {
+    "prefix": "grab",
+    "body": "grab <${1:iostream}>",
+    "description": "Include a header (becomes #include)"
   },
   "If statement": {
     "prefix": "if",

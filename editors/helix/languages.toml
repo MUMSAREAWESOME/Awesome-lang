@@ -3,7 +3,9 @@ name = "awesome"
 scope = "source.awesome"
 injection-regex = "awesome"
 file-types = ["awe"]
-roots = [".clangd", "README.md"]
+roots = [".clangd", "compile_commands.json"]
+comment-token = "//"
+# Reuses Helix's C++ grammar. Highlights are in queries/awesome/highlights.scm.
 grammar = "cpp"
 language-servers = ["clangd"]
 indent = { tab-width = 4, unit = "    " }
