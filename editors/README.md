@@ -1,5 +1,14 @@
 # Editor support
 
+## Install
+
+Run `sh editors/install.sh` from the repository root. It detects available
+VS Code, VSCodium, and Helix setups, installs the editor support, and adds the
+clangd compatibility config to your user configuration. Use `--vscode`,
+`--codium`, `--helix`, or `--clangd` to select integrations explicitly, or
+`--all` to require all editor CLIs. The script is safe to rerun. Install clangd
+separately; the script configures it but does not manage system packages.
+
 ## VS Code and VSCodium
 
 The extension in `editors/vscode` provides `.awe` syntax highlighting, keyword
