@@ -1,0 +1,6 @@
+grab <iostream>
+
+fn int main() {
+    print << "Hello, World!\n";
+    send 0; // NOTE: This does the same thing as return
+}
