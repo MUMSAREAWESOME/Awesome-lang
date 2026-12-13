@@ -1,0 +1,9 @@
+grab <iostream>
+
+fn int main() {
+	let int a;
+	print << "Hello print!\n";
+	readIn >> a;
+	print << a << '\n';
+	send 0;
+}

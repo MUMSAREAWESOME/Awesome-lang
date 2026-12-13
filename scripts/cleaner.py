@@ -2,9 +2,25 @@ import os
 import re
 import sys
 
+replace =  {
+    "grab": "#include",
+    "use": "using namespace",
+    "send": "return",
+    "be": "=",
+    "fn": "",
+    "let": "",
+    "float": "double",
+    "unique": "std::unique_ptr",
+    "shared": "std::shared_ptr",
+    "mkshared": "std::make_shared",
+    "mkunique": "std::make_unique",
+    "print": "std::cout",
+    "readIn": "std::cin"
+}
+
 def check_reserved(text):
     # Returns a list of error strings. An empty list means no problems.
-    RESERVED = {"grab", "use", "send", "be", "fn", "let", "float"}
+    RESERVED = {"grab", "use", "send", "be", "fn", "let", "float", "unique", "mkunique", "shared", "mkshared", "print", "readIn"}
 
     # Keywords whose "(...)" header is followed by a statement body.
     CONTROL = {"if", "while", "for"}
@@ -114,26 +130,8 @@ def clean(filePath):
 
         return re.sub(pattern, swap, text)
 
-    # Replace 'let' keyword with blank space
-    content = sub_outside_quotes("let", "", content)
-
-    # Replace 'grabbingFrom' with '#include'
-    content = sub_outside_quotes("grab", "#include", content)
-
-    # Replace 'def' with blank space
-    content = sub_outside_quotes("fn", "", content)
-
-    # Map float to double
-    content = sub_outside_quotes("float", "double", content)
-
-    # Map be to =
-    content = sub_outside_quotes("be", "=", content)
-
-    # Namespace shorthand
-    content = sub_outside_quotes("use", "using namespace", content)
-
-    # Return map to send
-    content = sub_outside_quotes("send", "return", content)
+    for key in replace:
+        content = sub_outside_quotes(key, replace[key], content)
 
     with open(name, "w") as file:
         file.write(content)
@@ -145,7 +143,7 @@ amount = int(input("How many files to clean?: "))
 # Clean
 files = []
 for i in range(amount):
-    temp = input(f"file path for file number {i}: ")
+    temp = input(f"file path for file number {i+1}: ")
     temp = temp.strip()
 
     if not temp.endswith(".awe"):
