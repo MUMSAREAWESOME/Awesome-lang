@@ -80,8 +80,8 @@ fn void greet(string name) {
 }
 ```
 
-`string` and `vector` are rewritten to `std::string` and `std::vector`, so
-you don't need `use std;` for them. `send` returns a value.
+`string` and `vector` are standard library types. Use `use std;` or write
+`std::string` and `std::vector`. `send` returns a value.
 
 Every program needs a `main` that returns `int`:
 
@@ -169,13 +169,9 @@ and comments are never changed.
 | `float` | `double` |
 | `print` | `std::cout` |
 | `readIn` | `std::cin` |
-| `shared`, `mkshared` | `std::shared_ptr`, `std::make_shared` |
-| `unique`, `mkunique` | `std::unique_ptr`, `std::make_unique` |
-| `string` | `std::string` |
-| `vector` | `std::vector` |
 
-Smart pointers: the checker rejects the `unique`, `shared`, `mkunique`, and
-`mkshared` shorthands in declarations. Write the full `std::` names instead:
+Smart pointers: write the full `std::` names. The transpiler doesn't shorten
+them:
 
 ```
 grab <iostream>
@@ -193,13 +189,12 @@ fn int main() {
 
 These words can't be used as variable, function, or type names:
 
-`grab`, `use`, `send`, `be`, `fn`, `let`, `float`, `unique`, `mkunique`,
-`shared`, `mkshared`, `print`, `readIn`
+`grab`, `use`, `send`, `be`, `fn`, `let`, `float`, `print`, `readIn`
 
 The transpiler also restricts where some of them can appear:
 
 - `grab`, `use`, `send`, `fn`, and `let` must start a statement.
-- `print`, `readIn`, and the smart-pointer shorthands must start a statement.
+- `print` and `readIn` must start a statement.
 - `be` may only appear in a `let` declaration.
 - `float` may only follow `let`, `fn`, `<`, `(`, or `,`.
 
