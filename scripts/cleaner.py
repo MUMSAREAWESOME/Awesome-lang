@@ -85,6 +85,8 @@ def check_reserved(text):
         if value == "float":
             # "float" is only a type, right after let, fn, or inside <...>, (...), or a comma list
             ok = prev in ("let", "fn", "<", "(", ",")
+        elif value == "print" or value == "readIn":
+            ok = prev in ("(", ",")
         elif value == "be":
             # "be" is only valid in a "let ..." statement.
             # Walk back to where this statement starts and check that it begins with "let".
