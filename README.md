@@ -80,8 +80,8 @@ fn void greet(string name) {
 }
 ```
 
-`string` is a standard library type, so use `use std;` before you use it
-unqualified. `send` returns a value.
+`string` and `vector` are rewritten to `std::string` and `std::vector`, so
+you don't need `use std;` for them. `send` returns a value.
 
 Every program needs a `main` that returns `int`:
 
@@ -171,6 +171,8 @@ and comments are never changed.
 | `readIn` | `std::cin` |
 | `shared`, `mkshared` | `std::shared_ptr`, `std::make_shared` |
 | `unique`, `mkunique` | `std::unique_ptr`, `std::make_unique` |
+| `string` | `std::string` |
+| `vector` | `std::vector` |
 
 Smart pointers: the checker rejects the `unique`, `shared`, `mkunique`, and
 `mkshared` shorthands in declarations. Write the full `std::` names instead:
