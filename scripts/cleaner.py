@@ -16,13 +16,11 @@ replace =  {
     "mkunique": "std::make_unique",
     "print": "std::cout",
     "readIn": "std::cin",
-    "vector": "std::vector",
-    "string": "std::string",
 }
 
 def check_reserved(text):
     # Returns a list of error strings. An empty list means no problems.
-    RESERVED = {"grab", "use", "send", "be", "fn", "let", "float", "unique", "mkunique", "shared", "mkshared", "print", "readIn", "vector", "string"}
+    RESERVED = {"grab", "use", "send", "be", "fn", "let", "float", "print", "readIn"}
 
     # Keywords whose "(...)" header is followed by a statement body.
     CONTROL = {"if", "while", "for"}
